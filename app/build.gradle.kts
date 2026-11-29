@@ -11,8 +11,8 @@ android {
         applicationId = "org.shinyuembody.aikido"
         minSdk = 26
         targetSdk = 36
-        versionCode = 145
-        versionName = "1.3.15"
+        versionCode = 146
+        versionName = "1.3.16"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
