@@ -239,6 +239,17 @@ private fun HomeScreen(
             }
         }
 
+        item {
+            QuickLink(
+                icon = Icons.Default.Schedule,
+                title = "Shinyu Time Management",
+                subtitle = "Plan your practice, connect calendars and access Dojo Mode",
+                onClick = {
+                    openExternal(context, "https://shinyu-clock.shinyu-leadership.workers.dev")
+                }
+            )
+        }
+
         if (nextSpecial != null) {
             item {
                 SectionTitle("Live schedule")
