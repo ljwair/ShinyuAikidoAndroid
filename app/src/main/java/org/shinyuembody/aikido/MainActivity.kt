@@ -181,12 +181,66 @@ fun ShinyuApp() {
         }
     ) { padding ->
         when (selectedTab) {
-            AppTab.HOME -> HomeScreen(padding, liveHome, onOpenPage = { webPage = it }, onSchedule = { selectedTab = AppTab.SCHEDULE })
+            AppTab.HOME -> DynamicHomeScreen(padding, liveHome, onOpenPage = { webPage = it }, onSchedule = { selectedTab = AppTab.SCHEDULE })
             AppTab.SCHEDULE -> ScheduleScreen(padding, liveHome)
             AppTab.TRAINER -> TrainerScreen(padding)
             AppTab.EXPLORE -> ExploreScreen(padding, onOpenPage = { webPage = it })
             AppTab.CONTACT -> ContactScreen(padding)
         }
+    }
+}
+
+
+@Composable
+private fun DynamicHomeScreen(
+    padding: PaddingValues,
+    liveHome: LiveContentRepository.HomeContent?,
+    onOpenPage: (SitePage) -> Unit,
+    onSchedule: () -> Unit
+) {
+    val context = LocalContext.current
+    var failed by remember { mutableStateOf(false) }
+    var viewRef by remember { mutableStateOf<WebView?>(null) }
+    val homeUrl = "https://shinyu-app-home.shinyu-leadership.workers.dev/"
+    DisposableEffect(Unit) {
+        onDispose { viewRef?.stopLoading(); viewRef?.destroy(); viewRef = null }
+    }
+    if (failed) {
+        HomeScreen(padding, liveHome, onOpenPage, onSchedule)
+    } else {
+        AndroidView(
+            modifier = Modifier.fillMaxSize().padding(padding),
+            factory = { ctx ->
+                WebView(ctx).apply {
+                    viewRef = this
+                    settings.javaScriptEnabled = false
+                    settings.allowFileAccess = false
+                    settings.allowContentAccess = false
+                    settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
+                    webViewClient = object : WebViewClient() {
+                        override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                            val uri = request?.url ?: return true
+                            if (!request.isForMainFrame) return true
+                            if (uri.scheme == "https" && uri.host == "shinyu-app.invalid" && uri.path == "/schedule") {
+                                onSchedule()
+                            } else if (uri.scheme == "https" && uri.host == "shinyu-app-home.shinyu-leadership.workers.dev") {
+                                return false
+                            } else if (uri.scheme == "https") {
+                                openExternal(context, uri.toString())
+                            }
+                            return true
+                        }
+                        override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: android.webkit.WebResourceError?) {
+                            if (request?.isForMainFrame == true) failed = true
+                        }
+                        override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, errorResponse: android.webkit.WebResourceResponse?) {
+                            if (request?.isForMainFrame == true) failed = true
+                        }
+                    }
+                    loadUrl(homeUrl)
+                }
+            }
+        )
     }
 }
 
