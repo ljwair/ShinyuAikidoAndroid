@@ -213,7 +213,7 @@ private fun DynamicHomeScreen(
             factory = { ctx ->
                 WebView(ctx).apply {
                     viewRef = this
-                    settings.javaScriptEnabled = false
+                    settings.javaScriptEnabled = true
                     settings.allowFileAccess = false
                     settings.allowContentAccess = false
                     settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
