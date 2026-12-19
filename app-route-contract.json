@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-not-deployed",
+  "trustedWebsiteHosts": [
+    "shinyuembody.org",
+    "www.shinyuembody.org"
+  ],
+  "pages": {
+    "home": {
+      "url": "https://shinyu-app-home.shinyu-leadership.workers.dev/",
+      "mode": "existing-webview"
+    },
+    "schedule": {
+      "url": "https://www.shinyuembody.org/aikido-schedule",
+      "mode": "existing-native-parser"
+    },
+    "explore": {
+      "url": null,
+      "mode": "native-until-staging-validated"
+    },
+    "contact": {
+      "url": null,
+      "mode": "native-until-staging-validated"
+    }
+  },
+  "feeds": {
+    "theme": {
+      "url": "https://shinyu-aiki-theme.shinyu-leadership.workers.dev/theme.json"
+    },
+    "sessions": {
+      "url": "https://lingering-violet-0685.shinyu-leadership.workers.dev/"
+    },
+    "events": {
+      "url": "https://www.shinyuembody.org/aikido-events"
+    }
+  },
+  "labels": {
+    "aikiLab": "Aiki Learning Lab"
+  },
+  "nativeFeatures": [
+    "trainer",
+    "calendar",
+    "authentication"
+  ]
+}
